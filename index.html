@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOPNET – Kuršėnai</title>
+<meta name="description" content="TOPNET parduotuvė Kuršėnuose: kanceliarijos prekės, kompiuteriai, spausdinimas, internetas ir televizija. L. Ivinskio a. 5, Kuršėnai.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: drąsi, švari vietinė parduotuvė – kaip gera iškaba, ne reklama
+   IDEA: TOPNET logotipas – juoda, balta ir raudonas taškas; kiekvienas ekranas kaip atskira iškaba
+   PICTURE: tikra pastato nuotrauka su žyme „ČIA MES“; dideli juodi mygtukai-plytelės, kurie parausta
+   COLOUR and TYPE: balta, juoda, raudona #d32720; Archivo siaurintas antraštėms
+   LAYOUT: atskiri ekranai su raudonos užuolaidos perėjimu; juoda antraštės juosta kiekviename poekranyje */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);
+--rule:light-dark(#111111,#f2f2f2);--soft:light-dark(#f3f3f3,#1a1a1a);--red:#d32720}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{margin:0;line-height:.98;text-wrap:balance;font-stretch:68%;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(40px,5.4vw,76px)}
+h2{font-size:clamp(34px,4.4vw,56px)}
+h3{font-size:24px;font-stretch:80%;line-height:1.1}
+p{margin:0}
+.dot{color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(44px,6vw,96px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;font-weight:700;text-decoration:none;border:2px solid var(--ink);font-size:16px;cursor:pointer;background:transparent;color:var(--ink);font-family:inherit;transition:background .2s,color .2s,border-color .2s}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:#fff;color:#111;border-bottom:2px solid #111}
+.nav{display:flex;align-items:center;gap:18px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+.nav img{height:38px;width:auto}
+.menu{display:flex;margin-left:auto}
+.menu a{position:relative;text-decoration:none;padding:0 12px;min-height:44px;display:flex;align-items:center;font-weight:600}
+.menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.menu a:hover::after,.menu a[aria-current=page]::after{transform:scaleX(1)}
+.tel{font-weight:800;text-decoration:none;color:#fff;background:var(--red);padding:0 14px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+.burger{display:none;margin-left:auto;min-height:44px;padding:0 16px;border:2px solid #111;background:#fff;color:#111;font:700 16px Archivo,sans-serif;cursor:pointer}
+.overlay{position:fixed;inset:0;z-index:40;background:#111;color:#fff;display:flex;flex-direction:column;padding:20px max(5vw,16px) 32px;transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.overlay.on{transform:none;visibility:visible}
+.overlay .close{align-self:flex-end;min-height:48px;padding:0 18px;border:2px solid #fff;background:none;color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer}
+.overlay nav{display:flex;flex-direction:column;margin-top:28px}
+.overlay nav a{font-weight:800;font-stretch:65%;font-size:clamp(44px,13vw,72px);line-height:1.1;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #333;padding:6px 0}
+.overlay nav a[aria-current=page]{color:var(--red)}
+.overlay .oinfo{margin-top:auto;color:#bdbdbd}
+.overlay .oinfo a{color:#fff;font-weight:700}
+
+/* views & transition */
+.view{display:none}
+.view.on{display:block;animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.curtain{position:fixed;inset:0;z-index:35;background:var(--red);transform:translateY(100%);pointer-events:none;display:grid;place-items:center;visibility:hidden}
+.curtain span{font-weight:800;font-stretch:62%;font-size:clamp(56px,12vw,160px);color:#fff;text-transform:uppercase;line-height:1}
+.curtain.in{transition:transform .38s cubic-bezier(.7,0,.3,1);transform:translateY(0);visibility:visible}
+.curtain.out{transition:transform .42s cubic-bezier(.7,0,.3,1);transform:translateY(-100%);visibility:visible}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}.curtain{display:none}.overlay{transition:none}}
+
+/* sub-page title band */
+.pagehead{background:#111;color:#fff;padding:clamp(40px,6vw,88px) max(5vw,16px) clamp(28px,4vw,48px)}
+.pagehead h1{font-size:clamp(56px,10vw,140px);line-height:.9}
+.pagehead p{color:#bdbdbd;font-size:18px;max-width:52ch;margin-top:18px}
+.crumb{display:inline-flex;min-height:44px;align-items:center;color:#bdbdbd;text-decoration:none;font-weight:600;margin-bottom:12px}
+.crumb:hover{color:#fff}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;border-top:2px solid var(--rule);padding:28px max(5vw,16px);max-width:1240px;margin:0 auto}
+.next small{display:block;color:var(--mute);font-weight:600}
+.next strong{font-weight:800;font-stretch:65%;font-size:clamp(36px,6vw,72px);text-transform:uppercase;line-height:1}
+.next .arr{font-size:clamp(36px,6vw,72px);font-weight:800;transition:transform .25s}
+.next:hover strong,.next:hover .arr{color:var(--red)}.next:hover .arr{transform:translateX(10px)}
+
+/* home */
+.hero .top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero .lead{font-size:19px;max-width:44ch;margin:24px 0 30px;color:var(--mute)}
+.photo{position:relative;border:2px solid var(--ink);margin:0}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pin{position:absolute;left:47%;top:13%;transform:translateX(-50%);background:var(--red);color:#fff;font-weight:800;font-stretch:75%;font-size:20px;padding:6px 14px;white-space:nowrap;animation:bob 2.4s ease-in-out infinite}
+.pin::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:10px solid transparent;border-top-color:var(--red)}
+@keyframes bob{50%{transform:translate(-50%,-6px)}}
+@media(prefers-reduced-motion:reduce){.pin{animation:none}}
+.photo figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--bg);font-size:14px;padding:8px 12px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule);margin-top:clamp(40px,5vw,64px)}
+.tile{position:relative;background:#111;color:#fff;text-decoration:none;padding:22px 22px 20px;min-height:220px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.tile::before{content:"";position:absolute;inset:0;background:var(--red);transform:translateY(101%);transition:transform .35s cubic-bezier(.7,0,.3,1);z-index:-1}
+.tile:hover::before,.tile:focus-visible::before{transform:none}
+.tile small{color:#bdbdbd;font-weight:600;font-size:14px;transition:color .3s;padding-right:40px}
+.tile:hover small{color:#fff}
+.tile strong{margin-top:auto;font-weight:800;font-stretch:65%;font-size:clamp(30px,2.7vw,40px);text-transform:uppercase;line-height:.95;overflow-wrap:anywhere}
+.tile .live{margin-top:10px;font-size:15px;color:#e6e6e6;min-height:1.6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .arr{position:absolute;top:16px;right:20px;font-size:30px;font-weight:800;transition:transform .3s}
+.tile:hover .arr{transform:translate(4px,-4px) rotate(-45deg)}
+.status::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#9a9a9a;margin-right:8px;vertical-align:1px}
+.status.on::before{background:#22b35a}
+.ticker{background:#111;color:#fff;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:16px 0;font-weight:800;font-stretch:70%;font-size:28px;text-transform:uppercase;animation:run 40s linear infinite}
+.ticker span{margin:0 22px}.ticker i{color:var(--red);font-style:normal}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+
+/* news */
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(24px,3vw,40px)}
+.post{display:flex;flex-direction:column;gap:12px}
+.post img{width:100%;aspect-ratio:16/10;object-fit:cover;border:2px solid var(--ink)}
+.post time{font-weight:700;color:var(--red);font-size:14px}
+.post p{color:var(--mute)}
+.more{margin-top:32px}
+.empty{color:var(--mute);border:2px dashed var(--mute);padding:28px;text-align:center}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.gal button{padding:0;border:0;background:none;cursor:zoom-in;aspect-ratio:1;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal button:hover img{transform:scale(1.05)}
+.ph{aspect-ratio:1;border:2px dashed var(--mute);display:grid;place-items:center;color:var(--mute);font-weight:600;text-align:center;padding:16px}
+.lb{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.94);display:none;align-items:center;justify-content:center;padding:64px 16px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb button{position:absolute;min-width:52px;min-height:52px;border:0;background:#fff;color:#111;font-size:24px;font-weight:700;cursor:pointer}
+.lb .x{top:12px;right:12px}.lb .pv{left:12px;top:calc(50% - 26px)}.lb .nx{right:12px;top:calc(50% - 26px)}
+
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule)}
+.svcs article{background:var(--bg);padding:clamp(24px,3vw,40px)}
+.svcs h2{font-size:clamp(32px,3.6vw,48px)}
+.svcs ul{list-style:none;padding:0;margin:18px 0 0}
+.svcs li{padding:10px 0;border-top:1px solid var(--soft);font-size:17px;display:flex;gap:12px}
+.svcs li::before{content:"●";color:var(--red);font-size:10px;line-height:2.6}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+
+/* contacts */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:start}
+.big{font-weight:800;font-stretch:70%;font-size:clamp(34px,5vw,60px);line-height:1.05;text-decoration:none;display:block;white-space:nowrap}
+.big:hover{color:var(--red)}
+.mail{font-size:clamp(22px,3vw,30px);font-weight:700;text-decoration-color:var(--red);text-underline-offset:6px;display:inline-block;margin-top:8px}
+.steps{list-style:none;padding:0;margin:28px 0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);counter-increment:s}
+.steps li::before{content:counter(s);font-weight:800;font-stretch:65%;font-size:44px;line-height:1;color:var(--red)}
+.steps strong{display:block;font-size:19px}
+.steps span{color:var(--mute)}
+.map{border:2px solid var(--ink);min-height:440px;position:relative;background:var(--soft)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map p{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);padding:20px;text-align:center}
+table{border-collapse:collapse;width:100%}
+td{padding:14px 0;border-bottom:1px solid var(--rule)}
+td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.today td{color:var(--red)}
+.req{margin-top:24px;color:var(--mute);font-size:14px}
+
+footer{background:#111;color:#bdbdbd;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px max(5vw,16px)}
+footer a{color:#fff}
+
+@media(max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero .top,.ct{grid-template-columns:minmax(0,1fr)}.svcs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.menu,.nav .tel{display:none}.burger{display:block}}
+@media(max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{min-height:150px}.pin{font-size:16px}.map{min-height:320px}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Pagrindinis meniu">
+    <a href="#pradzia"><img src="logo.png" alt="TOPNET – pradžia" width="131" height="38"></a>
+    <div class="menu" id="menu"></div>
+    <a class="tel" href="tel:+37067888880">+370 678 88880</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="overlay">Meniu</button>
+  </nav>
+</header>
+
+<div class="overlay" id="overlay" aria-label="Meniu">
+  <button class="close" id="oclose" type="button">Uždaryti ✕</button>
+  <nav id="omenu"></nav>
+  <div class="oinfo"><a href="tel:+37067888880">+370 678 88880</a><br>L. Ivinskio a. 5, Kuršėnai</div>
+</div>
+
+<div class="curtain" id="curtain" aria-hidden="true"><span id="curtainText"></span></div>
+
+<main>
+<!-- ===== PRADŽIA ===== -->
+<section class="view" data-view="pradzia" data-title="Pradžia">
+  <div class="band hero">
+    <div class="wrap top">
+      <div>
+        <h1>Kanceliarija<span class="dot">.</span> Kompiuteriai<span class="dot">.</span> Internetas<span class="dot">.</span></h1>
+        <p class="lead">TOPNET parduotuvė Kuršėnų centre – prekės biurui, mokyklai ir kompiuteriui, spausdinimas ir kopijavimas, internetas ir televizija. Nuo 1995 metų.</p>
+        <div class="btns">
+          <a class="btn red" href="#kontaktai">Kaip mus rasti →</a>
+          <a class="btn" href="#parduotuve">Užsukite į parduotuvę</a>
+        </div>
+      </div>
+      <figure class="photo">
+        <img src="nuotraukos/pastatas.jpg" alt="Pastatas L. Ivinskio a. 5 su mėlyna TOPNET iškaba" width="680" height="510">
+        <span class="pin">ČIA MES</span>
+        <figcaption>L. Ivinskio a. 5, Kuršėnai</figcaption>
+      </figure>
+    </div>
+    <div class="wrap tiles">
+      <a class="tile" href="#naujienos"><span class="arr">→</span><small>Kas naujo</small><strong>Naujienos</strong><span class="live" id="tNews">&nbsp;</span></a>
+      <a class="tile" href="#parduotuve"><span class="arr">→</span><small>Lentynos pilnos prekių</small><strong>Parduotuvė</strong><span class="live">Pažiūrėkite nuotraukas</span></a>
+      <a class="tile" href="#paslaugos"><span class="arr">→</span><small>Spausdinimas, IT, internetas</small><strong>Paslaugos</strong><span class="live">Ką galime padaryti</span></a>
+      <a class="tile" href="#kontaktai"><span class="arr">→</span><small>L. Ivinskio a. 5, II aukštas</small><strong>Kontaktai</strong><span class="live status" id="tStatus">–</span></a>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+</section>
+
+<!-- ===== NAUJIENOS ===== -->
+<section class="view" data-view="naujienos" data-title="Naujienos">
+  <div class="pagehead"><div class="wrap">
+    <a class="crumb" href="#pradzia">← Pradžia</a>
+    <h1>Naujienos<span class="dot">.</span></h1>
+    <p>Naujos prekės, akcijos ir viskas, kas vyksta parduotuvėje.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="news" id="news"></div>
+    <div class="more"><button class="btn" id="moreBtn" type="button" hidden>Rodyti daugiau</button></div>
+  </div></div>
+  <a class="next" href="#parduotuve"><span><small>Toliau</small><strong>Parduotuvė</strong></span><span class="arr">→</span></a>
+</section>
+
+<!-- ===== PARDUOTUVĖ ===== -->
+<section class="view" data-view="parduotuve" data-title="Parduotuvė">
+  <div class="pagehead"><div class="wrap">
+    <a class="crumb" href="#pradzia">← Pradžia</a>
+    <h1>Parduotuvė<span class="dot">.</span></h1>
+    <p>Kanceliarija, biuro prekės, kompiuterių priedai ir dar daugiau. Užsukite ir pamatysite patys.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="gal" id="gal"></div>
+  </div></div>
+  <a class="next" href="#paslaugos"><span><small>Toliau</small><strong>Paslaugos</strong></span><span class="arr">→</span></a>
+</section>
+
+<!-- ===== PASLAUGOS ===== -->
+<section class="view" data-view="paslaugos" data-title="Paslaugos">
+  <div class="pagehead"><div class="wrap">
+    <a class="crumb" href="#pradzia">← Pradžia</a>
+    <h1>Paslaugos<span class="dot">.</span></h1>
+    <p>Ne tik prekės – padedame su technika, ryšiu ir dokumentais.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="svcs">
+      <article><h2>Biuro paslaugos<span class="dot">.</span></h2><ul><li>Kopijavimas ir spausdinimas</li><li>Laminavimas ir įrišimas</li><li>Dokumentų siuntimas el. paštu</li><li>Antspaudų gamyba</li></ul></article>
+      <article><h2>IT pagalba<span class="dot">.</span></h2><ul><li>Kompiuterių ir programų diegimas</li><li>Priežiūra ir diagnostika</li><li>Konsultacijos</li><li>Eksploatacinės medžiagos</li></ul></article>
+      <article><h2>Internetas ir TV<span class="dot">.</span></h2><ul><li>Internetas</li><li>Kabelinė televizija</li><li>Išmanioji IPTV televizija</li></ul></article>
+      <article><h2>Serveriai<span class="dot">.</span></h2><ul><li>Svetainių talpinimas</li><li>Vietos serveriuose nuoma</li><li>Virtualių serverių nuoma</li></ul></article>
+    </div>
+    <div class="links">
+      <!-- TODO: įrašykite tikrus adresus -->
+      <a class="btn" href="#">Elektroninis paštas →</a>
+      <a class="btn" href="#">Interneto greičio matuoklis →</a>
+      <a class="btn" href="https://www.ekogabija.lt/">EkoGabija →</a>
+    </div>
+  </div></div>
+  <a class="next" href="#kontaktai"><span><small>Toliau</small><strong>Kontaktai</strong></span><span class="arr">→</span></a>
+</section>
+
+<!-- ===== KONTAKTAI ===== -->
+<section class="view" data-view="kontaktai" data-title="Kontaktai">
+  <div class="pagehead"><div class="wrap">
+    <a class="crumb" href="#pradzia">← Pradžia</a>
+    <h1>Kontaktai<span class="dot">.</span></h1>
+    <p>L. Ivinskio a. 5, II aukštas, Kuršėnai. Užsukite, paskambinkite ar parašykite.</p>
+  </div></div>
+  <div class="band"><div class="wrap ct">
+    <div>
+      <a class="big" href="tel:+37067888880">+370 678 88880</a>
+      <a class="mail" href="mailto:info@topnet.lt">info@topnet.lt</a>
+      <h2 style="margin-top:44px">Kaip mus rasti<span class="dot">.</span></h2>
+      <ol class="steps">
+        <li><div><strong>Atvykite į L. Ivinskio aikštę</strong><span>Kuršėnų centras</span></div></li>
+        <li><div><strong>Ieškokite pastato Nr. 5</strong><span>Su mėlyna TOPNET iškaba, šalia vaistinės</span></div></li>
+        <li><div><strong>Užlipkite į II aukštą</strong><span>Ten – mūsų parduotuvė ir biuras</span></div></li>
+      </ol>
+      <div class="btns">
+        <a class="btn red" href="https://www.google.com/maps/dir/?api=1&destination=L.+Ivinskio+a.+5,+Kur%C5%A1%C4%97nai">Maršrutas Google Maps</a>
+        <a class="btn" href="https://waze.com/ul?q=L.%20Ivinskio%20a.%205%2C%20Kur%C5%A1%C4%97nai&navigate=yes">Waze</a>
+        <a class="btn" href="https://www.facebook.com/topnet.lt">Facebook</a>
+      </div>
+      <h3 style="margin:44px 0 8px">Darbo laikas</h3>
+      <table><tbody id="hours"></tbody></table>
+      <p class="req">UAB „TOPNET“ · įm. k. 175825754 · Basanavičiaus g. 14-1, LT-81183 Kuršėnai</p>
+    </div>
+    <div class="map">
+      <p>Žemėlapis: L. Ivinskio a. 5, Kuršėnai</p>
+      <iframe title="TOPNET vieta žemėlapyje" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=L.+Ivinskio+a.+5,+Kur%C5%A1%C4%97nai&output=embed"></iframe>
+    </div>
+  </div></div>
+  <a class="next" href="#pradzia"><span><small>Grįžti</small><strong>Pradžia</strong></span><span class="arr">→</span></a>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> UAB „TOPNET“, Kuršėnai</span>
+    <span><a href="https://www.facebook.com/topnet.lt">Facebook</a> · <a href="tel:+37067888880">+370 678 88880</a> · <a href="mailto:info@topnet.lt">info@topnet.lt</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Nuotraukos peržiūra">
+  <img id="lbimg" alt="">
+  <button class="x" id="lbx" type="button" aria-label="Uždaryti">✕</button>
+  <button class="pv" id="lbp" type="button" aria-label="Ankstesnė">‹</button>
+  <button class="nx" id="lbn" type="button" aria-label="Kita">›</button>
+</div>
+
+<script>
+{
+/* Turinys (naujienos ir galerija) keičiamas faile turinys.json */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+/* ---------- ekranai ---------- */
+const pages = [['naujienos','Naujienos'],['parduotuve','Parduotuvė'],['paslaugos','Paslaugos'],['kontaktai','Kontaktai']];
+$('menu').innerHTML = pages.map(p => `<a href="#${p[0]}" data-to="${p[0]}">${p[1]}</a>`).join('');
+$('omenu').innerHTML = [['pradzia','Pradžia'],...pages].map(p => `<a href="#${p[0]}" data-to="${p[0]}">${p[1]}</a>`).join('');
+const views = [...document.querySelectorAll('.view')];
+const names = views.map(v => v.dataset.view);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const curtain = $('curtain');
+let current = null, busy = false;
+
+const show = name => {
+  views.forEach(v => v.classList.toggle('on', v.dataset.view === name));
+  document.querySelectorAll('[data-to]').forEach(a => { if (a.dataset.to === name) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  const v = views.find(x => x.dataset.view === name);
+  document.title = name === 'pradzia' ? 'TOPNET – Kuršėnai' : `${v.dataset.title} – TOPNET`;
+  window.scrollTo(0, 0);
+  current = name;
+};
+const go = name => {
+  if (!names.includes(name)) name = 'pradzia';
+  if (name === current || busy) return;
+  closeMenu();
+  if (current === null || reduce) { show(name); return; }
+  busy = true;
+  $('curtainText').textContent = views.find(x => x.dataset.view === name).dataset.title;
+  curtain.className = 'curtain';
+  void curtain.offsetWidth;
+  curtain.className = 'curtain in';
+  setTimeout(() => {
+    show(name);
+    curtain.className = 'curtain out';
+    setTimeout(() => { curtain.className = 'curtain'; busy = false; }, 440);
+  }, 400);
+};
+addEventListener('hashchange', () => go(location.hash.slice(1)));
+
+/* ---------- mobilus meniu ---------- */
+const ov = $('overlay');
+const openMenu = () => { ov.classList.add('on'); $('burger').setAttribute('aria-expanded','true'); $('oclose').focus(); };
+function closeMenu(){ ov.classList.remove('on'); $('burger').setAttribute('aria-expanded','false'); }
+$('burger').addEventListener('click', openMenu);
+$('oclose').addEventListener('click', closeMenu);
+ov.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+
+/* ---------- juosta ---------- */
+const words = ['Kanceliarija','Biuro prekės','Kompiuteriai','Spausdinimas','Kopijavimas','Internetas','Televizija','Antspaudai'];
+const line = words.map(w => `<span>${w}</span><i>●</i>`).join('');
+$('tick').innerHTML = line + line;
+
+/* ---------- darbo laikas ---------- */
+const days = [['Pirmadienis–penktadienis','8:30–17:30',[1,2,3,4,5]],['Šeštadienis','9:00–14:00',[6]],['Sekmadienis ir šventės','Nedirbame',[0]]];
+const now = new Date(), d = now.getDay(), m = now.getHours()*60 + now.getMinutes();
+$('hours').innerHTML = days.map(x => `<tr class="${x[2].includes(d)?'today':''}"><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
+const open = (d>=1&&d<=5&&m>=510&&m<1050)||(d===6&&m>=540&&m<840);
+$('tStatus').textContent = open ? 'Dabar atidaryta' : 'Dabar uždaryta';
+if (open) $('tStatus').classList.add('on');
+$('yr').textContent = now.getFullYear();
+
+/* ---------- naujienos ---------- */
+const PER = 6;
+let posts = [], shownPosts = PER;
+const fmtDate = s => { const t = new Date(s); return isNaN(t) ? esc(s) : t.toLocaleDateString('lt-LT',{year:'numeric',month:'long',day:'numeric'}); };
+const renderNews = () => {
+  $('tNews').textContent = posts.length ? posts[0].pavadinimas : 'Naujienų kol kas nėra';
+  if (!posts.length) { $('news').innerHTML = '<p class="empty">Naujienų kol kas nėra.</p>'; return; }
+  $('news').innerHTML = posts.slice(0, shownPosts).map(p => `<article class="post">
+    ${p.nuotrauka ? `<img src="${esc(p.nuotrauka)}" alt="${esc(p.pavadinimas)}" loading="lazy">` : ''}
+    <time datetime="${esc(p.data)}">${fmtDate(p.data)}</time>
+    <h3>${esc(p.pavadinimas)}</h3><p>${esc(p.tekstas)}</p></article>`).join('');
+  $('moreBtn').hidden = posts.length <= shownPosts;
+};
+$('moreBtn').addEventListener('click', () => { shownPosts += PER; renderNews(); });
+
+/* ---------- galerija ---------- */
+let photos = [], at = 0;
+const renderGal = () => {
+  $('gal').innerHTML = photos.length
+    ? photos.map((src,i) => `<button type="button" data-i="${i}" aria-label="Didinti nuotrauką ${i+1}"><img src="${esc(src)}" alt="Parduotuvės nuotrauka ${i+1}" loading="lazy"></button>`).join('')
+    : Array.from({length:6}, () => '<div class="ph">Čia bus parduotuvės nuotrauka</div>').join('');
+};
+const showImg = i => { at = (i + photos.length) % photos.length; $('lbimg').src = photos[at]; $('lbimg').alt = `Parduotuvės nuotrauka ${at+1}`; };
+const lb = $('lb');
+$('gal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; showImg(+b.dataset.i); lb.classList.add('on'); $('lbx').focus(); });
+const closeLb = () => lb.classList.remove('on');
+$('lbx').addEventListener('click', closeLb);
+$('lbp').addEventListener('click', () => showImg(at-1));
+$('lbn').addEventListener('click', () => showImg(at+1));
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeLb(); closeMenu(); }
+  if (!lb.classList.contains('on')) return;
+  if (e.key==='ArrowLeft') showImg(at-1); if (e.key==='ArrowRight') showImg(at+1);
+});
+
+go(location.hash.slice(1));
+
+fetch('turinys.json', {cache:'no-cache'})
+  .then(r => r.json())
+  .then(j => {
+    posts = (j.naujienos || []).slice().sort((a,b) => String(b.data).localeCompare(String(a.data)));
+    photos = (j.galerija || []).filter(Boolean);
+  })
+  .catch(() => {})
+  .finally(() => { renderNews(); renderGal(); });
+}
+</script>
+</body>
+</html>

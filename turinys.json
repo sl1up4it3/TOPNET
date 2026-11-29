@@ -1,0 +1,17 @@
+{
+  "naujienos": [
+    {
+      "data": "2026-11-29",
+      "pavadinimas": "Atnaujinome svetainę",
+      "tekstas": "Sveiki atvykę į naują TOPNET svetainę! Čia skelbsime naujas prekes, akcijas ir naujienas. Visą informaciją taip pat rasite mūsų Facebook puslapyje.",
+      "nuotrauka": ""
+    },
+    {
+      "data": "2026-11-28",
+      "pavadinimas": "Pavyzdinis įrašas: nauja prekių siunta",
+      "tekstas": "Tai pavyzdys, kaip atrodys naujiena su nuotrauka. Ištrinkite šį įrašą faile turinys.json ir parašykite savo.",
+      "nuotrauka": "nuotraukos/pastatas.jpg"
+    }
+  ],
+  "galerija": []
+}
