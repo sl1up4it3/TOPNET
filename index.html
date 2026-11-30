@@ -46,6 +46,7 @@ header{position:sticky;top:0;z-index:30;background:rgb(255 255 255/.96);backdrop
 .menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .menu a:hover::after,.menu a[aria-current=page]::after{transform:scaleX(1)}
 .menu a[aria-current=page]{color:var(--red)}
+.menu .ekolink{color:#1f6b3a;font-weight:700}
 .tel{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
 
 /* views + red curtain */
@@ -79,6 +80,15 @@ header{position:sticky;top:0;z-index:30;background:rgb(255 255 255/.96);backdrop
 .dotlive{display:inline-block;width:12px;height:12px;border-radius:50%;background:#9a9a9a;margin-right:10px;vertical-align:4px}
 .dotlive.on{background:#1f9d4c}
 
+/* EkoGabija */
+.eko{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(16px,3vw,40px);margin-top:clamp(48px,6vw,80px);padding:clamp(24px,3.4vw,44px);background:#1f6b3a;color:#fff;text-decoration:none;border-radius:4px;transition:background .25s}
+.eko:hover{background:#185a30}
+.ekoname{font-family:var(--serif);font-size:clamp(48px,6vw,84px);line-height:1}
+.ekoname em{color:#c9efc4}
+.ekotext{font-size:20px;color:#e6f5e3}
+.ekobtn{background:#fff;color:#1f6b3a;border-color:#fff;white-space:nowrap}
+.eko:hover .ekobtn{background:#fff;color:#1f6b3a}
+@media(max-width:800px){.eko{grid-template-columns:minmax(0,1fr)}.ekobtn{justify-content:center}}
 /* peek */
 .peek{margin-top:clamp(56px,7vw,104px)}
 .peekhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
@@ -207,7 +217,7 @@ footer p{color:var(--mute);font-size:16px;text-align:right}
           <img src="nuotraukos/pastatas.jpg" alt="Pastatas L. Ivinskio a. 5 su mėlyna TOPNET iškaba" width="680" height="510">
           <span class="pin">mes čia</span>
         </div>
-        <figcaption>L. Ivinskio a. 5 – ieškokite mėlynos TOPNET iškabos. Parduotuvė antrame aukšte.</figcaption>
+        <figcaption>L. Ivinskio aikštė 5 – netoli fotoateljė ir ERGO. Laiptais į viršų, parduotuvė antrame aukšte.</figcaption>
       </figure>
     </div>
 
@@ -216,6 +226,12 @@ footer p{color:var(--mute);font-size:16px;text-align:right}
       <div><small>Darbo laikas</small><strong>I–V 8:30–17:30<br>VI 9:00–14:00</strong></div>
       <div><small>Šiuo metu</small><strong><span class="dotlive" id="dot"></span><span id="now">–</span></strong></div>
     </div>
+
+    <a class="eko" href="https://www.ekogabija.lt/">
+      <span class="ekoname">Eko<em>Gabija</em></span>
+      <span class="ekotext">Apsilankykite EkoGabija svetainėje</span>
+      <span class="btn ekobtn">Eiti į ekogabija.lt →</span>
+    </a>
 
     <section class="peek" id="peek" hidden>
       <div class="peekhead"><h2>Užsukite <em>vidun</em></h2><a class="btn" href="#parduotuve" id="peekAll">Visos nuotraukos →</a></div>
@@ -304,8 +320,8 @@ footer p{color:var(--mute);font-size:16px;text-align:right}
         <h3>Kaip mus <em>rasti</em></h3>
         <ol class="steps">
           <li><span>Atvykite į <strong>L. Ivinskio aikštę</strong> Kuršėnų centre.</span></li>
-          <li><span>Raskite <strong>pastatą Nr. 5</strong> su mėlyna TOPNET iškaba, šalia vaistinės.</span></li>
-          <li><span>Užlipkite į <strong>II aukštą</strong> – ten mūsų parduotuvė.</span></li>
+          <li><span>Netoli <strong>fotoateljė ir ERGO</strong> ant žemės pamatysite <strong>mūsų reklamą</strong>. Pastatas Nr. 5 – su mėlyna TOPNET iškaba.</span></li>
+          <li><span><strong>Laiptais užlipkite į viršų</strong>, į II aukštą – ten mūsų parduotuvė.</span></li>
         </ol>
         <div class="btns">
           <a class="btn red" href="https://www.google.com/maps/dir/?api=1&destination=L.+Ivinskio+a.+5,+Kur%C5%A1%C4%97nai">Rodyti kelią</a>
@@ -355,7 +371,7 @@ const $ = id => document.getElementById(id);
 
 /* ---------- puslapiai ir raudonas perėjimas ---------- */
 const pages = [['naujienos','Naujienos'],['parduotuve','Parduotuvė'],['paslaugos','Paslaugos'],['kontaktai','Kontaktai']];
-$('menu').innerHTML = pages.map(p => `<a href="#${p[0]}" data-to="${p[0]}">${p[1]}</a>`).join('');
+$('menu').innerHTML = pages.map(p => `<a href="#${p[0]}" data-to="${p[0]}">${p[1]}</a>`).join('') + '<a href="https://www.ekogabija.lt/" class="ekolink">EkoGabija</a>';
 const views = [...document.querySelectorAll('.view')];
 const names = views.map(v => v.dataset.view);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
