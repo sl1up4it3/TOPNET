@@ -20,7 +20,9 @@
 --serif:"Lora",Georgia,"Times New Roman",serif;--sans:"DM Sans",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1 0 auto}
+[hidden]{display:none!important}
 a{color:inherit}img{display:block;max-width:100%}
 h1,h2,h3{margin:0;font-family:var(--serif);font-weight:500;line-height:1.15;text-wrap:balance;letter-spacing:-.01em}
 h1{font-size:clamp(34px,4vw,52px)}
@@ -107,26 +109,18 @@ a.fact:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgb(0 0 0/.08)}
 .peekgrid a:hover img{transform:scale(1.05)}
 @media(max-width:700px){.peekgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* index rows */
-/* klaviatūra */
 .index{margin-top:clamp(36px,4.4vw,60px)}
-.index h2{margin-bottom:6px}
-.index .hint{color:var(--mute);font-size:15px;margin-bottom:18px}
-.kb{background:linear-gradient(#3a3a3a,#262626);border-radius:22px;padding:clamp(12px,1.8vw,22px);box-shadow:0 18px 40px rgb(0 0 0/.18),inset 0 1px 0 rgb(255 255 255/.12);display:grid;gap:clamp(6px,.8vw,10px)}
-.kr{display:grid;gap:clamp(6px,.8vw,10px)}
-.kr.top{grid-template-columns:1.4fr repeat(8,minmax(0,1fr)) 1.8fr}
-.kr.big{grid-template-columns:repeat(4,minmax(0,1fr))}
-.kr.bot{grid-template-columns:1.2fr 1fr minmax(0,6fr) 1fr 1.2fr}
-.k{display:grid;place-items:center;height:clamp(34px,3.6vw,46px);border-radius:8px;background:#e9e7e3;color:#555;font-size:clamp(11px,1.1vw,14px);font-weight:500;box-shadow:0 4px 0 #b9b6b0;user-select:none}
-.k.space{color:#999;letter-spacing:.3em;font-size:12px}
-.key{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:clamp(110px,12vw,150px);padding:14px 16px;border-radius:14px;background:linear-gradient(#e0322b,var(--red));color:#fff;text-decoration:none;box-shadow:0 8px 0 #8e130f,0 10px 16px rgb(0 0 0/.3),inset 0 1px 0 rgb(255 255 255/.3);transition:transform .08s,box-shadow .08s}
-.key:hover{transform:translateY(2px);box-shadow:0 6px 0 #8e130f,0 8px 12px rgb(0 0 0/.3),inset 0 1px 0 rgb(255 255 255/.3)}
-.key:active,.key.press{transform:translateY(8px);box-shadow:0 0 0 #8e130f,0 2px 4px rgb(0 0 0/.3),inset 0 1px 0 rgb(255 255 255/.3)}
-.key u{position:absolute;top:10px;left:14px;text-decoration:none;font-size:15px;font-weight:700;opacity:.75}
-.key i{position:absolute;top:8px;right:14px;font-style:normal;font-size:22px;transition:transform .2s}
-.key:hover i{transform:translateX(4px)}
-.key b{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.2vw,30px);line-height:1.1}
-.key span{font-size:14px;opacity:.85;line-height:1.3}
-@media(max-width:700px){.kr.top,.kr.bot{display:none}.kr.big{grid-template-columns:repeat(2,minmax(0,1fr))}.index .hint,.key u{display:none}.key{min-height:118px;padding:12px}.key span{font-size:13px}}
+.index h2{margin-bottom:14px}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:20px;padding:14px 8px;border-top:1px solid var(--ink);text-decoration:none;isolation:isolate;overflow:hidden}
+.row:last-child{border-bottom:1px solid var(--ink)}
+.row::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.3,1);z-index:-1}
+.row:hover::before,.row:focus-visible::before{transform:none}
+.row:hover,.row:focus-visible{color:#fff}
+.row b{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.6vw,34px);line-height:1.2}
+.row span{color:var(--mute);transition:color .3s}
+.row:hover span{color:#fff}
+.row i{font-style:normal;font-size:28px;transition:transform .3s}
+.row:hover i{transform:translateX(8px)}
 @media(prefers-reduced-motion:reduce){.board{animation:none}}
 
 /* sub-page head */
@@ -147,6 +141,16 @@ a.fact:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgb(0 0 0/.08)}
 .post time{color:var(--red);font-weight:700;font-size:16px}
 .post p{color:var(--mute)}
 .empty{border:1px dashed #aaa;padding:32px;text-align:center;color:var(--mute)}
+.news:empty,.more:has(>[hidden]){display:none}
+.fbwrap{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.news:not(:empty)~.fbwrap{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--ink);padding-top:28px}
+.fb{position:relative;background:var(--soft);border-radius:12px;overflow:hidden;min-height:640px}
+.fb iframe{position:relative;z-index:1;display:block;width:100%;height:760px;border:0}
+.fb p{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute)}
+.fbside h2{margin-bottom:10px}
+.fbside p{color:var(--mute);margin-bottom:20px;max-width:36ch}
+.fbbtn{background:#1877f2;border-color:#1877f2;color:#fff}
+@media(max-width:800px){.fbwrap{grid-template-columns:minmax(0,1fr)}.fbside{order:-1}}
 .more{margin-top:36px}
 
 /* gallery */
@@ -197,7 +201,7 @@ footer .word em{color:var(--red)}
 footer p{color:var(--mute);font-size:16px;text-align:right}
 
 @media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.status{grid-column:1/-1}.hero,.ct{grid-template-columns:minmax(0,1fr)}.svcs{grid-template-columns:minmax(0,1fr)}
- .map{position:relative;top:0;min-height:360px}}
+ .row{grid-template-columns:minmax(0,1fr) auto}.row span{display:none}.map{position:relative;top:0;min-height:360px}}
 @media(max-width:700px){.menu{order:3;width:100%;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-bottom:4px}.menu a{justify-content:center;border:1px solid var(--line);border-radius:999px;padding:0 10px}.menu a::after{display:none}.menu a[aria-current=page]{background:var(--ink);color:#fff;border-color:var(--ink)}.tel{margin-left:auto}
  .facts{grid-template-columns:minmax(0,1fr)}
  footer p{text-align:left}}
@@ -264,17 +268,11 @@ footer p{color:var(--mute);font-size:16px;text-align:right}
 
     <nav class="index" aria-label="Skiltys">
       <h2>Ką norite <em>pamatyti?</em></h2>
-      <p class="hint">Spauskite raudoną klavišą arba skaičių 1–4 savo klaviatūroje.</p>
-      <div class="kb">
-        <div class="kr top" aria-hidden="true"><span class="k">Esc</span><span class="k">Ą</span><span class="k">Č</span><span class="k">Ę</span><span class="k">Ė</span><span class="k">Į</span><span class="k">Š</span><span class="k">Ų</span><span class="k">Ū</span><span class="k">⌫</span></div>
-        <div class="kr big">
-          <a class="key" href="#naujienos" data-k="1"><u>1</u><i>→</i><b>Naujienos</b><span id="tNews">Akcijos ir naujos prekės</span></a>
-          <a class="key" href="#parduotuve" data-k="2"><u>2</u><i>→</i><b>Parduotuvė</b><span>Nuotraukos</span></a>
-          <a class="key" href="#paslaugos" data-k="3"><u>3</u><i>→</i><b>Paslaugos</b><span>Spausdinimas, kompiuteriai, internetas</span></a>
-          <a class="key" href="#kontaktai" data-k="4"><u>4</u><i>→</i><b>Kontaktai</b><span>Adresas ir žemėlapis</span></a>
-        </div>
-        <div class="kr bot" aria-hidden="true"><span class="k">Ctrl</span><span class="k">Alt</span><span class="k space">TOPNET</span><span class="k">Alt</span><span class="k">Ctrl</span></div>
-      </div>
+      <a class="row" href="#naujienos"><b>Naujienos</b><span id="tNews">Akcijos ir naujos prekės</span><i>→</i></a>
+      <a class="row" href="#parduotuve"><b>Parduotuvė</b><span>Nuotraukos</span><i>→</i></a>
+      <a class="row" href="#paslaugos"><b>Paslaugos</b><span>Spausdinimas, kompiuteriai, internetas</span><i>→</i></a>
+      <a class="row" href="#kontaktai"><b>Kontaktai</b><span>Adresas ir žemėlapis</span><i>→</i></a>
+    </nav>
   </div></div>
 </section>
 
@@ -287,6 +285,18 @@ footer p{color:var(--mute);font-size:16px;text-align:right}
   <div class="band"><div class="wrap">
     <div class="news" id="news"></div>
     <div class="more"><button class="btn" id="moreBtn" type="button" hidden>Rodyti daugiau naujienų</button></div>
+    <div class="fbwrap">
+      <div class="fb">
+        <p>Kraunami įrašai iš Facebook…</p>
+        <iframe title="TOPNET įrašai Facebook" loading="lazy" allow="encrypted-media"
+          src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Ftopnet.lt&amp;tabs=timeline&amp;width=500&amp;height=760&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false&amp;locale=lt_LT"></iframe>
+      </div>
+      <div class="fbside">
+        <h2>Iš mūsų <em>Facebook</em></h2>
+        <p>Akcijos, naujos prekės ir naujienos – tai, ką skelbiame Facebook, matysite ir čia.</p>
+        <a class="btn fbbtn" href="https://www.facebook.com/topnet.lt">Atidaryti Facebook →</a>
+      </div>
+    </div>
   </div></div>
   <a class="next" href="#parduotuve"><span><small>Kitas puslapis</small><strong>Parduotuvė</strong></span><i>→</i></a>
 </section>
@@ -446,14 +456,7 @@ const setClock = () => { const t = new Date(), mi = t.getMinutes(), h = t.getHou
   hh.setAttribute('transform', `rotate(${h*30} 24 24)`); mh.setAttribute('transform', `rotate(${mi*6} 24 24)`); };
 setClock(); setInterval(setClock, 30000);
 
-/* ---------- klaviatūra: 1–4 ---------- */
-document.addEventListener('keydown', e => {
-  if (current !== 'pradzia' || e.ctrlKey || e.metaKey || e.altKey || $('lb').classList.contains('on')) return;
-  const k = document.querySelector(`.key[data-k="${e.key}"]`);
-  if (!k) return;
-  k.classList.add('press');
-  setTimeout(() => { k.classList.remove('press'); location.hash = k.getAttribute('href').slice(1); }, 140);
-});
+
 $('yr').textContent = now.getFullYear();
 
 /* ---------- naujienos ---------- */
@@ -462,7 +465,7 @@ let posts = [], shownPosts = PER;
 const fmtDate = s => { const t = new Date(s); return isNaN(t) ? esc(s) : t.toLocaleDateString('lt-LT',{year:'numeric',month:'long',day:'numeric'}); };
 const renderNews = () => {
   if (posts.length) $('tNews').textContent = 'Naujausia: ' + posts[0].pavadinimas;
-  if (!posts.length) { $('news').innerHTML = '<p class="empty">Naujienų kol kas nėra.</p>'; $('moreBtn').hidden = true; return; }
+  if (!posts.length) { $('news').innerHTML = ''; $('moreBtn').hidden = true; return; }
   $('news').innerHTML = posts.slice(0, shownPosts).map(p => `<article class="post">
     ${p.nuotrauka ? `<img src="${esc(p.nuotrauka)}" alt="${esc(p.pavadinimas)}" loading="lazy">` : ''}
     <time datetime="${esc(p.data)}">${fmtDate(p.data)}</time><h3>${esc(p.pavadinimas)}</h3><p>${esc(p.tekstas)}</p></article>`).join('');
